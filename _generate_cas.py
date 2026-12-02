@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate FR/EN treatment case pages."""
+"""Generate French and English health guides."""
 import json
 from pathlib import Path
 
@@ -12,8 +12,8 @@ CASES = [
         "icon": "fa-user-injured",
         "title_fr": "Douleurs cervico-scapulaires",
         "title_en": "Neck and shoulder pain",
-        "lead_fr": "Raideurs, tensions et douleurs au cou, aux épaules et entre les omoplates — une problématique fréquente liée au stress, à la posture ou au surmenage.",
-        "lead_en": "Stiffness, tension and pain in the neck, shoulders and between the shoulder blades — often linked to stress, posture or overuse.",
+        "lead_fr": "Raideurs et douleurs au cou, aux épaules ou entre les omoplates.",
+        "lead_en": "Stiffness and pain in the neck, shoulders or between the shoulder blades.",
         "symptoms_fr": [
             "Raideur au cou au réveil ou en fin de journée",
             "Douleur entre les omoplates ou vers la nuque",
@@ -28,20 +28,8 @@ CASES = [
             "Associated tension headaches",
             "Mild arm numbness (seek medical evaluation if persistent)",
         ],
-        "approach_fr": "En médecine traditionnelle chinoise, les douleurs cervico-scapulaires sont souvent liées à la stagnation du Qi et du sang, aux tensions des méridiens du cou et des épaules, ou au stress accumulé. L'acupuncture vise à harmoniser la circulation, relâcher les tensions et soutenir l'équilibre global. La massothérapie (tissus profonds, points d'acupuncture, massage détente) complète le traitement en relâchant les muscles et améliorant la mobilité.",
-        "approach_en": "In traditional Chinese medicine, neck and shoulder pain is often related to Qi and blood stagnation, tension along the neck and shoulder meridians, or accumulated stress. Acupuncture aims to harmonize circulation, release tension and support overall balance. Massage therapy (deep tissue, acupressure points, relaxation massage) complements care by easing muscles and improving mobility.",
-        "services_fr": [
-            ("Acupuncture classique", "../#services-acupuncture"),
-            ("Massage des tissus profonds", "../#services-massage"),
-            ("Massage des points d'acupuncture", "../#services-massage"),
-            ("Thérapies intégrées (ventouses, gua sha)", "../#services-integrative"),
-        ],
-        "services_en": [
-            ("Classic acupuncture", "../../en.html#services-acupuncture"),
-            ("Deep tissue massage", "../../en.html#services-massage"),
-            ("Acupressure massage", "../../en.html#services-massage"),
-            ("Integrative therapies (cupping, gua sha)", "../../en.html#services-integrative"),
-        ],
+        "questions_fr": "Quels mouvements ou activités changent la douleur ? Avez-vous remarqué des fourmillements ou des engourdissements dans un bras ?",
+        "questions_en": "Which movements or activities change the pain? Have you noticed tingling or numbness in either arm?",
     },
     {
         "slug_fr": "mal-de-dos",
@@ -49,36 +37,24 @@ CASES = [
         "icon": "fa-bone",
         "title_fr": "Mal de dos",
         "title_en": "Back pain",
-        "lead_fr": "Lombalgies, raideurs dorsales et inconforts persistants — l'acupuncture et la massothérapie peuvent accompagner votre récupération dans une approche personnalisée.",
-        "lead_en": "Lower back pain, mid-back stiffness and persistent discomfort — acupuncture and massage therapy can support your recovery through personalized care.",
+        "lead_fr": "Douleurs et raideurs dans le bas du dos.",
+        "lead_en": "Pain and stiffness in the lower back.",
         "symptoms_fr": [
             "Douleur lombaire aiguë ou chronique",
             "Raideur en se levant ou après position assise prolongée",
             "Tension paravertébrale",
             "Difficulté à rester debout longtemps",
-            "Douleur irradiant parfois vers la hanche (distincte de la sciatique)",
+            "Douleur irradiant parfois vers la hanche",
         ],
         "symptoms_en": [
             "Acute or chronic lower back pain",
             "Stiffness when standing up or after prolonged sitting",
             "Paravertebral muscle tension",
             "Difficulty standing for long periods",
-            "Pain sometimes radiating to the hip (distinct from sciatica)",
+            "Pain sometimes radiating to the hip",
         ],
-        "approach_fr": "Le mal de dos est abordé en MTC selon la localisation, l'intensité et les facteurs aggravants (froid, fatigue, stress). L'acupuncture stimule les points et méridiens pour favoriser la circulation du Qi, soulager la douleur et soutenir la récupération. Le massage des tissus profonds, le massage suédois et les thérapies intégrées (ventouses, moxibustion) peuvent être intégrés au plan de soins.",
-        "approach_en": "Back pain is addressed in TCM according to location, intensity and aggravating factors (cold, fatigue, stress). Acupuncture stimulates points and meridians to support Qi flow, ease pain and aid recovery. Deep tissue massage, Swedish massage and integrative therapies (cupping, moxibustion) may be included in the care plan.",
-        "services_fr": [
-            ("Acupuncture classique", "../#services-acupuncture"),
-            ("Massage des tissus profonds", "../#services-massage"),
-            ("Massage suédois", "../#services-massage"),
-            ("Ventouses et moxibustion", "../#services-integrative"),
-        ],
-        "services_en": [
-            ("Classic acupuncture", "../../en.html#services-acupuncture"),
-            ("Deep tissue massage", "../../en.html#services-massage"),
-            ("Swedish massage", "../../en.html#services-massage"),
-            ("Cupping and moxibustion", "../../en.html#services-integrative"),
-        ],
+        "questions_fr": "Depuis quand avez-vous mal ? Quelles positions ou activités changent la douleur, et quelles tâches quotidiennes sont touchées ?",
+        "questions_en": "When did the pain start? Which positions or activities change it, and which daily tasks are affected?",
     },
     {
         "slug_fr": "sciatique",
@@ -86,8 +62,8 @@ CASES = [
         "icon": "fa-walking",
         "title_fr": "Sciatique",
         "title_en": "Sciatica",
-        "lead_fr": "Douleur irradiant le long du nerf sciatique — une approche complémentaire peut aider à gérer l'inconfort et favoriser la détente musculaire.",
-        "lead_en": "Pain radiating along the sciatic nerve — complementary care can help manage discomfort and promote muscular relaxation.",
+        "lead_fr": "Douleur qui peut partir du bas du dos ou de la fesse et descendre dans la jambe.",
+        "lead_en": "Pain that can start in the lower back or buttock and travel down the leg.",
         "symptoms_fr": [
             "Douleur partant du bas du dos ou de la fesse",
             "Irradiation le long de la cuisse, parfois jusqu'au pied",
@@ -102,20 +78,8 @@ CASES = [
             "Worse with walking, sitting or bending",
             "Associated lower back stiffness",
         ],
-        "approach_fr": "La sciatique requiert une évaluation attentive. En MTC, on cherche à débloquer la stagnation le long des méridiens concernés, tonifier les zones déficientes et relâcher les tensions lombaires et pelviennes. L'acupuncture est souvent combinée à la massothérapie ciblée et, selon le cas, aux ventouses ou au gua sha. Nous accueillons aussi les dossiers SAAQ et CNESST lorsque le traitement est autorisé.",
-        "approach_en": "Sciatica requires careful assessment. In TCM, care focuses on unblocking stagnation along affected meridians, tonifying deficient areas and releasing lumbar and pelvic tension. Acupuncture is often combined with targeted massage and, when appropriate, cupping or gua sha. We also welcome SAAQ and CNESST files when treatment is authorized.",
-        "services_fr": [
-            ("Acupuncture classique", "../#services-acupuncture"),
-            ("Massage des tissus profonds", "../#services-massage"),
-            ("Ventouses", "../#services-integrative"),
-            ("Gua sha", "../#services-integrative"),
-        ],
-        "services_en": [
-            ("Classic acupuncture", "../../en.html#services-acupuncture"),
-            ("Deep tissue massage", "../../en.html#services-massage"),
-            ("Cupping", "../../en.html#services-integrative"),
-            ("Gua sha", "../../en.html#services-integrative"),
-        ],
+        "questions_fr": "Jusqu’où descend la douleur ? Avez-vous remarqué des fourmillements, une perte de sensibilité ou une faiblesse dans la jambe ?",
+        "questions_en": "How far down does the pain travel? Have you noticed tingling, numbness or weakness in the leg?",
     },
     {
         "slug_fr": "insomnie",
@@ -123,8 +87,8 @@ CASES = [
         "icon": "fa-moon",
         "title_fr": "Insomnie",
         "title_en": "Insomnia",
-        "lead_fr": "Difficulté à s'endormir, réveils nocturnes ou sommeil non réparateur — l'acupuncture et la massothérapie peuvent soutenir la détente et l'équilibre du système nerveux.",
-        "lead_en": "Difficulty falling asleep, night waking or unrefreshing sleep — acupuncture and massage therapy can support relaxation and nervous system balance.",
+        "lead_fr": "Difficulté à s’endormir, réveils nocturnes ou sommeil peu réparateur.",
+        "lead_en": "Difficulty falling asleep, waking during the night or waking unrefreshed.",
         "symptoms_fr": [
             "Endormissement difficile ou prolongé",
             "Réveils fréquents en milieu de nuit",
@@ -139,20 +103,8 @@ CASES = [
             "Fatigue on waking despite time in bed",
             "Daytime irritability or poor concentration",
         ],
-        "approach_fr": "En MTC, l'insomnie est liée à un déséquilibre du Shen (esprit), du Yin et du Yang, ou à des tensions liées au stress. L'acupuncture harmonise les méridiens du cœur, du foie et des reins selon votre profil. Le massage détente, le massage du visage et les séances en fin de journée favorisent la relaxation. Un plan personnalisé peut inclure des conseils de rythme de vie adaptés à votre situation.",
-        "approach_en": "In TCM, insomnia is linked to Shen (spirit) imbalance, Yin-Yang disharmony or stress-related tension. Acupuncture harmonizes the heart, liver and kidney meridians according to your profile. Relaxation massage, facial massage and late-day sessions promote calm. A personalized plan may include lifestyle rhythm guidance suited to your situation.",
-        "services_fr": [
-            ("Acupuncture classique", "../#services-acupuncture"),
-            ("Massage détente", "../#services-massage"),
-            ("Massage du visage", "../#services-massage"),
-            ("Consultation + acupuncture (première visite)", "../#book"),
-        ],
-        "services_en": [
-            ("Classic acupuncture", "../../en.html#services-acupuncture"),
-            ("Relaxation massage", "../../en.html#services-massage"),
-            ("Facial massage", "../../en.html#services-massage"),
-            ("Consultation + acupuncture (first visit)", "../../en.html#book"),
-        ],
+        "questions_fr": "À quelle fréquence ces difficultés surviennent-elles ? Comment votre sommeil affecte-t-il votre énergie ou votre concentration le jour ?",
+        "questions_en": "How often do these difficulties occur? How does your sleep affect your energy or concentration during the day?",
     },
     {
         "slug_fr": "stress-anxiete",
@@ -160,8 +112,8 @@ CASES = [
         "icon": "fa-spa",
         "title_fr": "Stress et anxiété",
         "title_en": "Stress and anxiety",
-        "lead_fr": "Tension nerveuse, agitation, palpitations ou fatigue liée au stress — des soins holistiques pour retrouver calme et équilibre.",
-        "lead_en": "Nervous tension, restlessness, palpitations or stress-related fatigue — holistic care to restore calm and balance.",
+        "lead_fr": "Tensions, agitation ou difficultés de sommeil qui peuvent accompagner le stress ou l’anxiété.",
+        "lead_en": "Tension, restlessness or sleep difficulties that can accompany stress or anxiety.",
         "symptoms_fr": [
             "Tension musculaire généralisée",
             "Difficulté à se détendre ou à lâcher prise",
@@ -176,20 +128,8 @@ CASES = [
             "Irritability, rumination or feeling of pressure",
             "Fatigue despite rest",
         ],
-        "approach_fr": "Le stress et l'anxiété sont abordés en MTC par la régulation du Qi du foie, du cœur et de la rate, selon votre tableau clinique. L'acupuncture aide à apaiser le système nerveux et à rétablir l'harmonie intérieure. Le massage détente, le massage suédois et la réflexologie plantaire complètent efficacement les séances pour favoriser une détente profonde.",
-        "approach_en": "Stress and anxiety are addressed in TCM by regulating liver, heart and spleen Qi according to your clinical pattern. Acupuncture helps calm the nervous system and restore inner harmony. Relaxation massage, Swedish massage and foot reflexology effectively complement sessions to encourage deep relaxation.",
-        "services_fr": [
-            ("Acupuncture classique", "../#services-acupuncture"),
-            ("Massage détente", "../#services-massage"),
-            ("Réflexologie plantaire", "../#services-massage"),
-            ("Massage suédois", "../#services-massage"),
-        ],
-        "services_en": [
-            ("Classic acupuncture", "../../en.html#services-acupuncture"),
-            ("Relaxation massage", "../../en.html#services-massage"),
-            ("Foot reflexology", "../../en.html#services-massage"),
-            ("Swedish massage", "../../en.html#services-massage"),
-        ],
+        "questions_fr": "Dans quelles situations les symptômes apparaissent-ils ? Quel effet ont-ils sur votre sommeil, votre concentration ou vos activités ?",
+        "questions_en": "When do the symptoms occur? How do they affect your sleep, concentration or daily activities?",
     },
     {
         "slug_fr": "migraine",
@@ -197,8 +137,8 @@ CASES = [
         "icon": "fa-head-side-virus",
         "title_fr": "Migraines",
         "title_en": "Migraines",
-        "lead_fr": "Céphalées récurrentes, souvent pulsatile ou unilatérales — l'acupuncture peut accompagner la prévention et le soulagement des épisodes.",
-        "lead_en": "Recurrent headaches, often pulsating or one-sided — acupuncture can support prevention and relief of episodes, as a complement to medical follow-up.",
+        "lead_fr": "Maux de tête récurrents, parfois accompagnés de nausées ou d’une sensibilité à la lumière ou au bruit.",
+        "lead_en": "Recurring headaches, sometimes with nausea or sensitivity to light or sound.",
         "symptoms_fr": [
             "Douleur pulsatile ou lancinante",
             "Sensibilité à la lumière ou au bruit",
@@ -213,20 +153,8 @@ CASES = [
             "One-sided or localized pain",
             "Visual aura in some individuals",
         ],
-        "approach_fr": "Les migraines sont étudiées en MTC selon la zone touchée, les facteurs déclenchants et la constitution. L'acupuncture vise à harmoniser le Yang du foie, apaiser le Shen et réguler la circulation du Qi et du sang vers la tête. Des séances régulières peuvent contribuer à réduire la fréquence et l'intensité des crises, en complément du suivi médical.",
-        "approach_en": "Migraines are assessed in TCM according to affected area, triggers and constitution. Acupuncture aims to harmonize liver Yang, calm the Shen and regulate Qi and blood flow to the head. Regular sessions may help reduce frequency and intensity of attacks, as a complement to medical follow-up.",
-        "services_fr": [
-            ("Acupuncture classique", "../#services-acupuncture"),
-            ("Massage du visage et du cou", "../#services-massage"),
-            ("Massage des points d'acupuncture", "../#services-massage"),
-            ("Massage détente", "../#services-massage"),
-        ],
-        "services_en": [
-            ("Classic acupuncture", "../../en.html#services-acupuncture"),
-            ("Facial and neck massage", "../../en.html#services-massage"),
-            ("Acupressure massage", "../../en.html#services-massage"),
-            ("Relaxation massage", "../../en.html#services-massage"),
-        ],
+        "questions_fr": "À quelle fréquence les épisodes surviennent-ils et combien de temps durent-ils ? Quels autres symptômes remarquez-vous pendant les épisodes ?",
+        "questions_en": "How often do episodes occur and how long do they last? What other symptoms do you notice during an episode?",
     },
 ]
 
@@ -246,7 +174,7 @@ def header_fr(base: str, active_cas: bool = False, lang_href: str = "../en/cases
                     <li><a href="{base}#services">Services</a></li>
                     <li><a href="{base}#about">Philosophie</a></li>
                     <li><a href="{base}#book">Réserver</a></li>
-                    <li><a href="{base}cas/"{cas_cls}>Cas cliniques</a></li>
+                    <li><a href="{base}cas/"{cas_cls}>Fiches santé</a></li>
                     <li><a href="{base}#faq">FAQ</a></li>
                     <li><a href="{base}#contact">Contact</a></li>
                     <li class="lang-switch">
@@ -275,7 +203,7 @@ def header_en(base: str, lang_href: str = "../../cas/", en_href: str = "../cases
                     <li><a href="{base}en.html#services">Services</a></li>
                     <li><a href="{base}en.html#about">Philosophy</a></li>
                     <li><a href="{base}en.html#book">Book</a></li>
-                    <li><a href="{base}en/cases/" class="nav-book">Cases</a></li>
+                    <li><a href="{base}en/cases/" class="nav-book">Health guides</a></li>
                     <li><a href="{base}en.html#faq">FAQ</a></li>
                     <li><a href="{base}en.html#contact">Contact</a></li>
                     <li class="lang-switch">
@@ -326,7 +254,7 @@ def case_json_ld(case: dict, lang: str) -> str:
     base = "https://bienetreclinique.ca/cas" if fr else "https://bienetreclinique.ca/en/cases"
     url = f"{base}/{slug}.html"
     alt_url = f"https://bienetreclinique.ca/en/cases/{case['slug_en']}.html" if fr else f"https://bienetreclinique.ca/cas/{case['slug_fr']}.html"
-    hub_name = "Cas cliniques" if fr else "Clinical cases"
+    hub_name = "Fiches santé" if fr else "Health guides"
     hub_url = "https://bienetreclinique.ca/cas/" if fr else "https://bienetreclinique.ca/en/cases/"
     home = "https://bienetreclinique.ca/" if fr else "https://bienetreclinique.ca/en.html"
     data = {
@@ -371,7 +299,7 @@ def hub_json_ld(lang: str) -> str:
     data = {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "Cas cliniques" if fr else "Clinical cases",
+        "name": "Fiches santé" if fr else "Health guides",
         "url": base,
         "itemListElement": items,
     }
@@ -389,19 +317,15 @@ def render_case(case: dict, lang: str) -> str:
         title = case["title_fr"]
         lead = case["lead_fr"]
         symptoms = case["symptoms_fr"]
-        approach = case["approach_fr"]
-        services = case["services_fr"]
-        book = "../#book"
+        questions = case["questions_fr"]
         home = "../"
-        meta_desc = f"{title} — acupuncture et massothérapie à Brossard. Clinique Bien-Être, Rive-Sud."
+        meta_desc = f"{title} — symptômes courants et questions à aborder en consultation."
         canonical = f"https://bienetreclinique.ca/cas/{slug}.html"
         alt_en = f'<link rel="alternate" hreflang="en-CA" href="https://bienetreclinique.ca/en/cases/{case["slug_en"]}.html">'
         lbl_sym = "Manifestations courantes"
-        lbl_app = "Notre approche en MTC"
-        lbl_svc = "Soins recommandés"
-        lbl_cta = "Prendre rendez-vous"
-        lbl_disc = "Les informations présentées sont à titre informatif et ne remplacent pas l'avis d'un professionnel de la santé. Les résultats varient selon chaque personne."
-        breadcrumb = f'<a href="{home}">Accueil</a> · <a href="{hub}">Cas cliniques</a> · {title}'
+        lbl_app = "À discuter en consultation"
+        lbl_disc = "Les informations présentées sont à titre informatif et ne remplacent pas l'avis d'un professionnel de la santé."
+        breadcrumb = f'<a href="{home}">Accueil</a> · <a href="{hub}">Fiches santé</a> · {title}'
         hdr = header_fr(base, True, f"../en/cases/{case['slug_en']}.html", f"{case['slug_fr']}.html")
         lang_attr = "fr"
     else:
@@ -413,24 +337,19 @@ def render_case(case: dict, lang: str) -> str:
         title = case["title_en"]
         lead = case["lead_en"]
         symptoms = case["symptoms_en"]
-        approach = case["approach_en"]
-        services = case["services_en"]
-        book = "../../en.html#book"
+        questions = case["questions_en"]
         home = "../../en.html"
-        meta_desc = f"{title} — acupuncture and massage therapy in Brossard. Clinique Bien-Être, South Shore."
+        meta_desc = f"{title} — common symptoms and questions to discuss at a consultation."
         canonical = f"https://bienetreclinique.ca/en/cases/{slug}.html"
         alt_en = f'<link rel="alternate" hreflang="fr-CA" href="https://bienetreclinique.ca/cas/{case["slug_fr"]}.html">'
         lbl_sym = "Common signs"
-        lbl_app = "Our TCM approach"
-        lbl_svc = "Recommended care"
-        lbl_cta = "Book an appointment"
-        lbl_disc = "This information is for educational purposes only and does not replace advice from a healthcare professional. Results vary from person to person."
-        breadcrumb = f'<a href="{home}">Home</a> · <a href="{hub}">Clinical cases</a> · {title}'
+        lbl_app = "Topics to discuss at your consultation"
+        lbl_disc = "This information is for educational purposes only and does not replace advice from a healthcare professional."
+        breadcrumb = f'<a href="{home}">Home</a> · <a href="{hub}">Health guides</a> · {title}'
         hdr = header_en(base, f"../../cas/{case['slug_fr']}.html", f"{case['slug_en']}.html")
         lang_attr = "en"
 
     sym_li = "\n".join(f"                    <li>{s}</li>" for s in symptoms)
-    svc_li = "\n".join(f'                    <li><a href="{u}">{n}</a></li>' for n, u in services)
     skip = "Aller au contenu principal" if fr else "Skip to main content"
     json_ld = case_json_ld(case, lang)
     fr_canonical = f"https://bienetreclinique.ca/cas/{case['slug_fr']}.html"
@@ -469,23 +388,16 @@ def render_case(case: dict, lang: str) -> str:
     </section>
 
     <section class="case-body">
-        <div class="container case-grid">
+        <div class="container case-reading">
             <div class="case-main">
                 <h2>{lbl_sym}</h2>
                 <ul>
 {sym_li}
                 </ul>
                 <h2>{lbl_app}</h2>
-                <p>{approach}</p>
+                <p>{questions}</p>
                 <p class="case-disclaimer">{lbl_disc}</p>
             </div>
-            <aside class="case-sidebar">
-                <h3>{lbl_svc}</h3>
-                <ul class="case-services">
-{svc_li}
-                </ul>
-                <a href="{book}" class="btn" style="width:100%;justify-content:center;">{lbl_cta}</a>
-            </aside>
         </div>
     </section>
 
@@ -493,7 +405,6 @@ def render_case(case: dict, lang: str) -> str:
         <div class="container">
             <div class="copyright">
                 <p>&copy; 2026 Clinique Bien-Être Acupuncture et Massage. {'Tous droits réservés.' if fr else 'All rights reserved.'}</p>
-                <p><small>{'Soins complémentaires — résultats variables.' if fr else 'Complementary care — results vary.'}</small></p>
             </div>
         </div>
     </footer>
@@ -525,9 +436,8 @@ def render_hub(lang: str) -> str:
     if fr:
         css = "../css/"
         hdr = header_fr("../", True)
-        title = "Cas cliniques"
-        lead = "Découvrez comment l'acupuncture et la massothérapie peuvent accompagner différentes problématiques de santé, dans une approche personnalisée de la médecine traditionnelle chinoise."
-        eyebrow = "Accompagnement thérapeutique"
+        title = "Fiches santé"
+        lead = "Ces fiches présentent des symptômes courants et des questions que vous pouvez aborder lors d’une consultation."
         canonical = "https://bienetreclinique.ca/cas/"
         alt_en = "https://bienetreclinique.ca/en/cases/"
         lang_attr = "fr"
@@ -535,9 +445,8 @@ def render_hub(lang: str) -> str:
     else:
         css = "../../css/"
         hdr = header_en("../../")
-        title = "Clinical cases"
-        lead = "Learn how acupuncture and massage therapy can support various health concerns through personalized traditional Chinese medicine care."
-        eyebrow = "Therapeutic support"
+        title = "Health guides"
+        lead = "These guides describe common symptoms and questions you can discuss at a consultation."
         canonical = "https://bienetreclinique.ca/en/cases/"
         alt_en = "https://bienetreclinique.ca/cas/"
         lang_attr = "en"
@@ -577,7 +486,6 @@ def render_hub(lang: str) -> str:
     </section>
     <section class="case-body" style="padding-top:48px;">
         <div class="container">
-            <p class="section-head" style="text-align:center;margin-bottom:32px;"><span class="eyebrow">{eyebrow}</span></p>
             <div class="cas-hub-grid">
 {grid}
             </div>

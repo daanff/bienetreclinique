@@ -1364,14 +1364,6 @@ footer {
     text-align: center;
 }
 
-.cases-teaser-note {
-    font-size: 15px;
-    color: var(--muted);
-    max-width: 560px;
-    margin: 0 auto 22px;
-    line-height: 1.65;
-}
-
 .cases-teaser-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1470,4 +1462,58 @@ footer {
     .footer-container { grid-template-columns: 1fr; }
     .promo-offers { grid-template-columns: 1fr; }
     .service-subgrid { grid-template-columns: 1fr; }
+}
+
+.service-card--integrative {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: stretch;
+}
+
+.service-card--integrative:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.service-card--integrative .service-img {
+    position: relative;
+    height: auto;
+    min-height: 250px;
+}
+
+.service-card--integrative .service-img img {
+    position: absolute;
+    inset: 0;
+}
+
+.service-card--integrative .service-content {
+    padding: clamp(24px, 4vw, 48px);
+}
+
+.service-card--integrative li {
+    padding-left: 0;
+}
+
+.service-card--integrative li::before {
+    content: none;
+}
+
+.service-card--integrative li strong {
+    display: block;
+    color: var(--primary);
+}
+
+@media (max-width: 640px) {
+    .services-other-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .service-card--integrative {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .service-card--integrative .service-img {
+        height: clamp(170px, 52vw, 260px);
+        min-height: 0;
+    }
 }
