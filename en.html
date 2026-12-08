@@ -86,16 +86,9 @@
           "openingHoursSpecification": [
             {
               "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"],
+              "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
               "opens": "10:00",
               "closes": "20:00"
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              "dayOfWeek": ["Sunday","Monday"],
-              "opens": "00:00",
-              "closes": "00:00",
-              "description": "Closed"
             }
           ],
           "hasOfferCatalog": {
@@ -829,7 +822,7 @@
                     </div>
                     <div class="bk-info-item">
                         <i class="fas fa-clock"></i>
-                        <div>Tuesday – Saturday: 10 a.m. – 8 p.m.<br><em style="opacity:.75">Sunday and Monday: Closed</em></div>
+                        <div>Every day: 10 a.m. – 8 p.m.</div>
                     </div>
                     <div class="bk-info-item">
                         <i class="fas fa-map-marker-alt"></i>
@@ -978,9 +971,6 @@
                                 <label for="bk-date">Preferred date <span class="bk-req">*</span></label>
                                 <input type="date" id="bk-date">
                                 <small id="bk-lead-hint" style="color:#666;font-size:12px;margin-top:5px;display:block;"></small>
-                                <small id="bk-date-note" style="display:none;color:#c00;font-size:12px;margin-top:5px;">
-                                    <i class="fas fa-exclamation-circle"></i> The clinic is closed on Sundays and Mondays.
-                                </small>
                             </div>
                             <div id="bk-err-2" class="bk-error" style="display:none"></div>
                             <div class="bk-actions">
@@ -1071,16 +1061,6 @@
             return opt && opt.value ? opt.textContent.trim() : "";
         }
         const GENDER_LABELS = {female:"Female therapist", male:"Male therapist", no_preference:"No preference"};
-        const SERVICE_DURATIONS = {
-            massage_60: 60, massage_90: 90, acupuncture: 60, consultation_acupuncture: 90,
-            massage_facial: 60, reflexology: 60, moxibustion: 60, ventouses: 60, gua_sha: 60,
-        };
-        const DAY_NAMES = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
-        const CLOSED_DAYS = [0, 1];
-
-        let bkTherapists = [];
-        let bkClinicOpen = 10;
-        let bkClinicClose = 20;
         let bkMinLeadHours = 0;
 
         async function bkInit() {
@@ -1092,9 +1072,6 @@
                     document.getElementById("bk-disabled").style.display = "flex";
                     return;
                 }
-                bkTherapists = data.therapists || [];
-                bkClinicOpen = Number(data.clinicOpenHour) || 10;
-                bkClinicClose = Number(data.clinicCloseHour) || 20;
                 bkMinLeadHours = Math.max(0, Number(data.minBookingLeadHours) || 24);
                 setDateLimits(data.bookingWindowDays || 14);
                 updateLeadHoursHint();
@@ -1142,22 +1119,6 @@
                 el.max = bkLocalYmd(max);
             }
         }
-
-        function isClosedDay(dateStr) {
-            if (!dateStr) return false;
-            const day = new Date(dateStr + "T12:00:00").getDay();
-            return CLOSED_DAYS.includes(day);
-        }
-
-        document.getElementById("bk-date").addEventListener("change", function() {
-            const note = document.getElementById("bk-date-note");
-            if (isClosedDay(this.value)) {
-                note.innerHTML = '<i class="fas fa-exclamation-circle"></i> The clinic is closed on Sundays and Mondays.';
-                note.style.display = "block";
-            } else {
-                note.style.display = "none";
-            }
-        });
 
         function bkSetStep(s) {
             for (let i = 1; i <= 4; i++) {
@@ -1213,7 +1174,6 @@
                 const err2 = document.getElementById("bk-err-2");
                 if (!service) { err2.textContent = "Please select a service."; err2.style.display = "block"; return; }
                 if (!date) { err2.textContent = "Please select a date."; err2.style.display = "block"; return; }
-                if (isClosedDay(date)) { err2.textContent = "The clinic is closed on Sundays and Mondays. Please choose another date."; err2.style.display = "block"; return; }
                 err2.style.display = "none";
                 bkLoadSlots();
             }
@@ -1226,54 +1186,6 @@
             bkSetStep(from + 1);
         };
         window.bkBack = function(from) { bkSetStep(from - 1); };
-
-        // Compute available slots purely from therapist weeklyAvailability data
-        // already loaded at init — no additional network request needed.
-        function bkComputeSlots(date, service, genderPref) {
-            const duration = SERVICE_DURATIONS[service] || 60;
-            const jsDate = new Date(date + "T12:00:00");
-            const dow = jsDate.getDay();
-            if (isClosedDay(date)) return [];
-            const dayName = DAY_NAMES[dow];
-            const isMassageSlot = service === "massage_60" || service === "massage_90";
-
-            // For massage with gender preference, filter by gender; otherwise use all
-            let pool = bkTherapists;
-            if (isMassageSlot && genderPref && genderPref !== "no_preference") {
-                pool = pool.filter(t => t.gender === genderPref);
-            }
-
-            const slotSet = new Set();
-            pool.forEach(t => {
-                const avail = t.weeklyAvailability?.[dayName];
-                if (!avail || !avail.enabled) return;
-                (avail.slots || []).forEach(interval => {
-                    const [sh, sm] = interval.start.split(":").map(Number);
-                    const [eh, em] = interval.end.split(":").map(Number);
-                    let cur = Math.max(sh * 60 + sm, dow === 0 ? 600 : 0);
-                    const end = Math.min(eh * 60 + em, dow === 0 ? 1200 : 1440);
-                    while (cur + duration <= end) {
-                        const hh = Math.floor(cur / 60);
-                        const mm = cur % 60;
-                        slotSet.add(`${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}`);
-                        cur += 30;
-                    }
-                });
-            });
-
-            // Fallback to general clinic hours if no therapist schedules found
-            if (slotSet.size === 0) {
-                let t = (dow === 0 ? 10 : bkClinicOpen) * 60;
-                while (t + duration <= (dow === 0 ? 20 : bkClinicClose) * 60) {
-                    const hh = Math.floor(t / 60);
-                    const mm = t % 60;
-                    slotSet.add(`${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}`);
-                    t += 30;
-                }
-            }
-
-            return Array.from(slotSet).sort();
-        }
 
         async function bkLoadSlots() {
             const service = document.getElementById("bk-service").value;
@@ -1463,7 +1375,6 @@
             document.getElementById("booking-form").reset();
             document.getElementById("bk-consent").checked = false;
             document.getElementById("bk-therapist-gender-group").style.display = "none";
-            document.getElementById("bk-date-note").style.display = "none";
             // Reset the submit button in case the previous attempt left it
             // disabled (e.g. success transition, or a stuck state).
             bkResetSubmitButton();
@@ -1542,7 +1453,7 @@
                 <div><dt>Address</dt><dd>3-8500 Taschereau Blvd, Brossard, QC J4X 2T4</dd></div>
                 <div><dt>Phone</dt><dd><a href="tel:4504866677">(450) 486-6677</a></dd></div>
                 <div><dt>Email</dt><dd><a href="mailto:info@bienetreclinique.ca">info@bienetreclinique.ca</a></dd></div>
-                <div><dt>Hours</dt><dd>Tue–Sat: 10 a.m. – 8 p.m. · Sunday and Monday: closed</dd></div>
+                <div><dt>Hours</dt><dd>Every day: 10 a.m. – 8 p.m.</dd></div>
                 <div><dt>Acupuncturist</dt><dd>Caixia Yun, <a href="https://o-a-q.org/">OAQ</a> member</dd></div>
                 <div><dt>Services</dt><dd>Acupuncture · Massage therapy · Lymphatic drainage · Cupping</dd></div>
                 <div><dt>Google</dt><dd><a href="https://share.google/Ag5geCZLRSV0m0i9a" target="_blank" rel="noopener noreferrer">Business profile · reviews</a></dd></div>
@@ -1647,8 +1558,7 @@
                             <div class="contact-icon"><i class="fas fa-clock"></i></div>
                             <p>
                                 <strong>Hours:</strong><br>
-                                Tuesday – Saturday: 10 a.m. – 8 p.m.<br>
-                                <em style="opacity:.75">Sunday and Monday: Closed</em>
+                                Every day: 10 a.m. – 8 p.m.
                             </p>
                         </div>
                     </div>
