@@ -252,3 +252,22 @@
 .bk-form-panel .bk-radios { gap: 12px 24px; padding-top: 10px; }
 .bk-form-panel .bk-radios label { font-size: 15px; margin-bottom: 0; font-weight: normal; letter-spacing: normal; }
 .bk-form-panel .bk-radios input[type="radio"] { width: auto; margin: 0; }
+
+#privacyModal {
+    margin: auto;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    width: min(680px, 94vw);
+    overflow-wrap: anywhere;
+}
+#privacyModal::backdrop { background: rgba(28, 38, 35, .65); }
+#privacyModal .modal-content { transform: none; overscroll-behavior: contain; }
+#privacyModal .modal-header { padding: 0 1rem; }
+#privacyModal a, .privacy-link, .contact-privacy a { color: var(--primary); text-decoration: underline; }
+.privacy-link { display: inline-block; margin: 6px 0 0 28px; font-size: 14px; }
+.contact-privacy { margin-bottom: 1rem; font-size: 14px; }
+html:has(#privacyModal[open]) { overflow: hidden; }
+@media (max-width: 520px) {
+    #privacyModal .modal-content { padding: 32px 18px 20px; }
+}

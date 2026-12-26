@@ -306,6 +306,12 @@ def hub_json_ld(lang: str) -> str:
     return f'    <script type="application/ld+json">\n{json.dumps(data, ensure_ascii=False, indent=2)}\n    </script>'
 
 
+def practitioner(fr: bool) -> str:
+    if fr:
+        return "Caixia Yun, acupunctrice — Membre de l’Ordre des acupuncteurs du Québec (OAQ)"
+    return "Caixia Yun, Acupuncturist — Member of the Ordre des acupuncteurs du Québec (OAQ)"
+
+
 def render_case(case: dict, lang: str) -> str:
     fr = lang == "fr"
     if fr:
@@ -404,6 +410,8 @@ def render_case(case: dict, lang: str) -> str:
     <footer>
         <div class="container">
             <div class="copyright">
+                <p>{practitioner(fr)}</p>
+                <p><a class="policy-link" href="{'../confidentialite.html' if fr else '../../privacy.html'}">{'Politique de confidentialité' if fr else 'Privacy policy'}</a></p>
                 <p>&copy; 2026 Clinique Bien-Être Acupuncture et Massage. {'Tous droits réservés.' if fr else 'All rights reserved.'}</p>
             </div>
         </div>
@@ -492,7 +500,13 @@ def render_hub(lang: str) -> str:
         </div>
     </section>
     <footer>
-        <div class="container"><div class="copyright"><p>&copy; 2026 Clinique Bien-Être Acupuncture et Massage.</p></div></div>
+        <div class="container">
+            <div class="copyright">
+                <p>{practitioner(fr)}</p>
+                <p><a class="policy-link" href="{'../confidentialite.html' if fr else '../../privacy.html'}">{'Politique de confidentialité' if fr else 'Privacy policy'}</a></p>
+                <p>&copy; 2026 Clinique Bien-Être Acupuncture et Massage.</p>
+            </div>
+        </div>
     </footer>
 {FOOTER_JS}"""
 

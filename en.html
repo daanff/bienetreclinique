@@ -340,80 +340,25 @@
 
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
-    <!-- ── Privacy policy — Law 25 ── -->
-    <div class="modal-overlay" id="privacyModal" onclick="if(event.target===this) closePrivacyModal()">
+    <dialog id="privacyModal" aria-labelledby="privacyTitle">
         <div class="modal-content">
-            <button class="modal-close" onclick="closePrivacyModal()">&times;</button>
+            <button type="button" autofocus class="modal-close" aria-label="Close" onclick="this.closest('dialog').close()">&times;</button>
             <div class="modal-header">
-                <h3><i class="fas fa-shield-alt"></i> Privacy policy</h3>
-                <p style="font-size:13px;color:#777;margin-top:4px;">In accordance with Quebec Law 25 — An Act to modernize legislative provisions as regards the protection of personal information</p>
+                <h3 id="privacyTitle">Privacy policy</h3>
+                <p>Summary · <a href="privacy.html" target="_blank" rel="noopener">Read the full policy ↗</a></p>
             </div>
-
-            <div class="privacy-section">
-                <h4>Information collected</h4>
-                <p>When you submit an online appointment request, we collect:</p>
-                <ul>
-                    <li>Full name</li>
-                    <li>Phone number</li>
-                    <li>Email address</li>
-                    <li>Gender (optional)</li>
-                    <li>Appointment preferences (service, date, time, availability for an earlier slot and, for massage, practitioner preference)</li>
-                </ul>
-                <p>If you use the contact form, your email app opens a message with the contact details and text you entered. The clinic uses that message to respond to your inquiry. Please avoid including medical information.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Purpose of collection</h4>
-                <p>This information is collected solely to:</p>
-                <ul>
-                    <li>Process and confirm your appointment request</li>
-                    <li>Contact you regarding scheduling and follow-up for your appointment</li>
-                    <li>Send reminders related to your appointment</li>
-                </ul>
-                <p style="margin-top:8px">Your information is not used for marketing without your explicit consent.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Access and disclosure</h4>
-                <p>Appointment requests are sent to Google Cloud Functions, a Google Cloud service the clinic uses to receive requests and schedule appointments. The form uses an endpoint in the central United States, so your information may be processed outside Québec. Authorized clinic staff use the information for the purposes listed above.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Website analytics</h4>
-                <p>The website does not load Google Analytics.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Retention period</h4>
-                <p>Your information is kept for as long as needed to manage your file and in accordance with applicable health-related legal requirements in Quebec.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Your rights (Law 25)</h4>
-                <p>You have the right to:</p>
-                <ul>
-                    <li>Access your personal information held by the clinic</li>
-                    <li>Have inaccurate or incomplete information corrected</li>
-                    <li>Request deletion of your information (subject to legal obligations)</li>
-                    <li>Withdraw your consent at any time</li>
-                </ul>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Person responsible for the protection of personal information</h4>
-                <p>To exercise your rights or for any questions about the protection of your personal information:</p>
-                <ul>
-                    <li>📧 <a href="mailto:info@bienetreclinique.ca">info@bienetreclinique.ca</a></li>
-                    <li>📞 (450) 486-6677</li>
-                    <li>📍 Clinique Bien-Être Acupuncture et Massage, Brossard, QC</li>
-                </ul>
-            </div>
-
+            <div class="privacy-section"><h4>Appointment requests</h4><p>The booking form asks for your name, phone number and email to process your request, confirm or change your appointment and send reminders. It also sends the requested service, date and time, availability for an earlier opening and, for massage, your therapist gender preference. Providing your gender is optional. The service you choose may reveal health information. You can also call the clinic.</p></div>
+            <div class="privacy-section"><h4>Processing outside Québec</h4><p>Online requests are sent over HTTPS to Google Cloud Functions in the central United States (us-central1). Your information may therefore be processed outside Québec and subject to local laws. Authorized clinic personnel use it to manage appointments. We do not use it for marketing without your express consent.</p></div>
+            <div class="privacy-section"><h4>Privacy officer</h4><p><strong>CAIXIA YUN</strong> · Privacy officer<br>
+<a href="mailto:info@bienetreclinique.ca">info@bienetreclinique.ca</a> · <a href="tel:+14504866677">450 486-6677</a><br>
+Clinique Bien-Être Acupuncture et Massage<br>3-8500, boul. Taschereau, Brossard (Québec) J4X 2T4</p></div>
+            <div class="privacy-section"><h4>Your rights</h4><p>Write to the privacy officer to access your information, request a copy, correct it or request deletion where permitted by law. You may withdraw consent for future use, which may limit our ability to follow up. To restrict or refuse certain access to health information where permitted by law, tell the officer which information and people are concerned. Identity verification may be required.</p></div>
+            <div class="privacy-section"><h4>Complaints and recourse</h4><p>Send a complaint to CAIXIA YUN by email or post using the contact details above. Describe what happened, the dates, the outcome you seek and how to reach you. The officer reviews your request, asks for clarification if needed and communicates a response and proposed next steps. You may also consult the <a href="https://www.cai.gouv.qc.ca/renseignements-sante-services-sociaux/citoyens/vos-recours">Commission d’accès à l’information du Québec (CAI)</a> about filing a complaint or challenging an access or correction decision.</p></div>
             <div class="modal-footer">
-                <button class="btn" onclick="closePrivacyModal()">Close</button>
+                <button class="btn" type="button" onclick="this.closest('dialog').close()">Close</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <header class="site-header" id="top">
         <div class="container header-inner">
@@ -488,7 +433,7 @@
     <section class="services" id="services">
         <div class="container">
             <div class="section-head">
-                <span class="eyebrow">Our expertise</span>
+                <span class="eyebrow">Our services</span>
                 <h2>Our Services</h2>
                 <p class="section-lead">Acupuncture, massage therapy and complementary TCM treatments delivered with care and professionalism.</p>
             </div>
@@ -557,6 +502,7 @@
                     <div class="services-category-header">
                         <h3>Massage therapy</h3>
                         <p>A wide range of manual techniques for relaxation, lymphatic drainage, sports recovery, targeted care or family wellness.</p>
+                        <p>Massage therapy is a separate service and falls outside the scope of acupuncture practice.</p>
                     </div>
                 </div>
                 <div class="service-subgrid">
@@ -725,7 +671,6 @@
                     <li>Licensed acupuncturist (OAQ member)</li>
                     <li>Master's degree in acupuncture</li>
                     <li>Over 15 years of professional practice</li>
-                    <li>Trained under Mr. Shi Xueming, a master of traditional Chinese medicine and former acupuncture physician in major hospitals in Tianjin, China</li>
                 </ul>
 
                 <h3>Acupuncture care in Brossard</h3>
@@ -744,54 +689,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Testimonials Section -->
-    <!-- <section class="testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-title">
-                <h2>Témoignages</h2>
-                <p>Ce que nos clients disent de nous</p>
-            </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        <p>"Grâce aux séances d'acupuncture, mes migraines ont disparu en 3 mois ! L'approche globale de la clinique a changé ma qualité de vie."</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Marie L.">
-                        <div class="author-info">
-                            <h4>Marie L.</h4>
-                            <p>Patiente depuis 2022</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        <p>"Le massage post-opératoire était parfaitement adapté à ma condition. Professionnalisme et empathie exceptionnels. Je recommande !"</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Jean P.">
-                        <div class="author-info">
-                            <h4>Jean P.</h4>
-                            <p>Patiente depuis 2023</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        <p>"Enfin une clinique qui prend le temps d'écouter avant de traiter. Les résultats ont dépassé mes attentes pour mon problème de dos chronique."</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sophie T.">
-                        <div class="author-info">
-                            <h4>Sophie T.</h4>
-                            <p>Patiente depuis 2021</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
 
     <!-- ============================================================
          BOOKING SECTION — split panel, professional 4-step form
@@ -908,11 +805,9 @@
                             <div class="bk-consent-group">
                                 <label for="bk-consent" class="bk-consent-label">
                                 <input type="checkbox" id="bk-consent">
-                                <span class="bk-consent-text">
-                                    I authorize Clinique Bien-Être to collect my personal information (name, phone, email) solely to manage my appointment request and contact me for that purpose.
-                                    <a href="#" onclick="showPrivacyModal(); return false;">Privacy policy &rsaquo;</a>
-                                </span>
+                                <span class="bk-consent-text">I consent to the clinic collecting and using my contact details, gender if provided, requested service and appointment preferences to manage my booking and contact me, including for reminders. Online processing uses Google Cloud in the United States.</span>
                                 </label>
+                                <a class="privacy-link" href="privacy.html" data-privacy aria-haspopup="dialog">Privacy policy ›</a>
                             </div>
                             <div id="bk-err-1" class="bk-error" style="display:none"></div>
                             <div class="bk-actions">
@@ -1142,19 +1037,20 @@
             }
         }
 
-        window.showPrivacyModal = function() {
-            const m = document.getElementById("privacyModal");
-            m.classList.add("active");
-            document.body.style.overflow = "hidden";
-        };
-        window.closePrivacyModal = function() {
-            const m = document.getElementById("privacyModal");
-            m.classList.remove("active");
-            document.body.style.overflow = "auto";
-        };
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closePrivacyModal();
-        });
+        const policyDialog = document.getElementById("privacyModal");
+        if (typeof policyDialog.showModal === "function") {
+            document.querySelectorAll("[data-privacy]").forEach(link => {
+                link.addEventListener("click", event => {
+                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                    policyDialog.showModal();
+                    policyDialog.querySelector(".modal-content").scrollTop = 0;
+                    event.preventDefault();
+                });
+            });
+            policyDialog.addEventListener("click", event => {
+                if (event.target === policyDialog) policyDialog.close();
+            });
+        }
 
         window.bkNext = function(from) {
             if (from === 1) {
@@ -1165,7 +1061,7 @@
                 const err1 = document.getElementById("bk-err-1");
                 if (!name || !phone || !email) { err1.textContent = "Please fill in all required fields."; err1.style.display = "block"; return; }
                 if (!/^[^@]+@[^@]+\.[^@]+$/.test(email)) { err1.textContent = "Invalid email address."; err1.style.display = "block"; return; }
-                if (!consent) { err1.textContent = "Please accept the privacy policy to continue."; err1.style.display = "block"; return; }
+                if (!consent) { err1.textContent = "Please give your consent to continue online."; err1.style.display = "block"; return; }
                 err1.style.display = "none";
             }
             if (from === 2) {
@@ -1456,7 +1352,7 @@
                 <div><dt>Hours</dt><dd>Every day: 10 a.m. – 8 p.m.</dd></div>
                 <div><dt>Acupuncturist</dt><dd>Caixia Yun, <a href="https://o-a-q.org/">OAQ</a> member</dd></div>
                 <div><dt>Services</dt><dd>Acupuncture · Massage therapy · Lymphatic drainage · Cupping</dd></div>
-                <div><dt>Google</dt><dd><a href="https://share.google/Ag5geCZLRSV0m0i9a" target="_blank" rel="noopener noreferrer">Business profile · reviews</a></dd></div>
+                <div><dt>Google</dt><dd><a href="https://share.google/Ag5geCZLRSV0m0i9a" target="_blank" rel="noopener noreferrer">Clinic profile</a></dd></div>
                 <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/caixiayunyun?igsh=d3BsM2NlZzdqZzI1&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">@caixiayunyun</a></dd></div>
                 <div><dt>Appointments</dt><dd><a href="#book">Online request anytime</a> · confirmation within 24 hours</dd></div>
             </dl>
@@ -1578,6 +1474,7 @@
                         <i class="fas fa-envelope" style="color:var(--primary);margin-right:8px;"></i>
                         Write to us
                     </h3>
+                    <p class="contact-privacy">This form opens your email app so we can respond. Do not include medical information. <a href="privacy.html" target="_blank" rel="noopener">Read the full policy ↗</a></p>
                     <form action="mailto:info@bienetreclinique.ca" method="post" enctype="text/plain">
                         <div class="form-group">
                             <label for="ct-name">Full name</label>
@@ -1673,7 +1570,6 @@
                         <li><a href="#home">Home</a></li>
                         <li><a href="#services">Services</a></li>
                         <li><a href="#about">Our Philosophy</a></li>
-                        <!-- <li><a href="#testimonials">Témoignages</a></li> -->
                         <li><a href="#book">Book</a></li>
                         <li><a href="en/cases/">Health guides</a></li>
                         <li><a href="#faq">FAQ</a></li>
@@ -1692,7 +1588,7 @@
                 <div class="footer-col">
                     <h3>Information</h3>
                     <ul class="footer-links">
-                        <li><a href="#" onclick="showPrivacyModal(); return false;">Privacy policy</a></li>
+                        <li><a href="privacy.html">Privacy policy</a></li>
                         <li><a href="#contact">Contact</a></li>
                         <li><a href="#book">Online booking</a></li>
                         <li><a href="https://share.google/Ag5geCZLRSV0m0i9a" target="_blank" rel="noopener noreferrer">Google</a></li>
@@ -1702,8 +1598,10 @@
                 </div>
             </div>
             <div class="copyright">
+                <p>Caixia Yun, Acupuncturist — Member of the Ordre des acupuncteurs du Québec (OAQ)</p>
                 <p>&copy; 2026 Clinique Bien-Être Acupuncture et Massage. All rights reserved.</p>
                 <p><small>Care is complementary to conventional medicine. Results may vary from person to person.</small></p>
+                <p><small>AI-generated images are for illustrative purposes only and do not depict actual patients.</small></p>
             </div>
         </div>
     </footer>

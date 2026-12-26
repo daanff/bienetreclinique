@@ -340,80 +340,25 @@
 
 <body>
     <a class="skip-link" href="#main">Aller au contenu principal</a>
-    <!-- ── Politique de confidentialité — Loi 25 ── -->
-    <div class="modal-overlay" id="privacyModal" onclick="if(event.target===this) closePrivacyModal()">
+    <dialog id="privacyModal" aria-labelledby="privacyTitle">
         <div class="modal-content">
-            <button class="modal-close" onclick="closePrivacyModal()">&times;</button>
+            <button type="button" autofocus class="modal-close" aria-label="Fermer" onclick="this.closest('dialog').close()">&times;</button>
             <div class="modal-header">
-                <h3><i class="fas fa-shield-alt"></i> Politique de confidentialité</h3>
-                <p style="font-size:13px;color:#777;margin-top:4px;">Conformément à la Loi 25 — Loi modernisant des dispositions législatives en matière de protection des renseignements personnels (Québec)</p>
+                <h3 id="privacyTitle">Politique de confidentialité</h3>
+                <p>Résumé · <a href="confidentialite.html" target="_blank" rel="noopener">Lire la politique complète ↗</a></p>
             </div>
-
-            <div class="privacy-section">
-                <h4>Renseignements collectés</h4>
-                <p>Dans le cadre de votre demande de rendez-vous en ligne, nous collectons :</p>
-                <ul>
-                    <li>Nom complet</li>
-                    <li>Numéro de téléphone</li>
-                    <li>Adresse courriel</li>
-                    <li>Genre (facultatif)</li>
-                    <li>Préférences de rendez-vous (service, date, heure, disponibilité en cas de désistement et, pour un massage, préférence de thérapeute)</li>
-                </ul>
-                <p>Si vous nous écrivez au moyen du formulaire de contact, votre application de courriel ouvre un message contenant les coordonnées et le texte que vous avez saisis. La clinique utilise ce message pour répondre à votre demande. Évitez d’y inclure des renseignements médicaux.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Fins de la collecte</h4>
-                <p>Ces renseignements sont collectés exclusivement pour :</p>
-                <ul>
-                    <li>Traiter et confirmer votre demande de rendez-vous</li>
-                    <li>Vous contacter pour la prise en charge et le suivi de votre rendez-vous</li>
-                    <li>Vous envoyer des rappels liés à votre rendez-vous</li>
-                </ul>
-                <p style="margin-top:8px">Vos renseignements ne sont pas utilisés à des fins de démarchage commercial sans votre consentement explicite.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Accès et communication</h4>
-                <p>Les demandes de rendez-vous sont transmises à Google Cloud Functions, un service de Google Cloud utilisé par la clinique pour recevoir les demandes et organiser les rendez-vous. Le formulaire utilise un point de traitement dans la région centrale des États-Unis. Vos renseignements peuvent donc être traités à l’extérieur du Québec. Le personnel autorisé de la clinique utilise les renseignements pour les fins indiquées ci-dessus.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Statistiques de fréquentation</h4>
-                <p>Le site ne charge pas Google Analytics.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Durée de conservation</h4>
-                <p>Vos renseignements sont conservés pendant la durée nécessaire à la gestion de votre dossier et conformément aux exigences légales applicables en matière de santé au Québec.</p>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Vos droits (art. 27 et suiv. de la Loi 25)</h4>
-                <p>Vous avez le droit :</p>
-                <ul>
-                    <li>D'accéder à vos renseignements personnels détenus par la clinique</li>
-                    <li>De faire rectifier tout renseignement inexact ou incomplet</li>
-                    <li>De demander la suppression de vos renseignements (sous réserve des obligations légales)</li>
-                    <li>De retirer votre consentement à tout moment</li>
-                </ul>
-            </div>
-
-            <div class="privacy-section">
-                <h4>Responsable de la protection des renseignements personnels</h4>
-                <p>Pour exercer vos droits ou pour toute question relative à la protection de vos renseignements personnels :</p>
-                <ul>
-                    <li>📧 <a href="mailto:info@bienetreclinique.ca">info@bienetreclinique.ca</a></li>
-                    <li>📞 (450) 486-6677</li>
-                    <li>📍 Clinique Bien-Être Acupuncture et Massage, Brossard, QC</li>
-                </ul>
-            </div>
-
+            <div class="privacy-section"><h4>Demande de rendez-vous</h4><p>Le formulaire demande votre nom, votre téléphone et votre courriel pour traiter votre demande, confirmer ou modifier le rendez-vous et vous envoyer des rappels. Il transmet aussi le service, la date et l’heure souhaités, votre disponibilité en cas de désistement et, pour un massage, votre préférence quant au genre du thérapeute. Indiquer votre genre est facultatif. Le service choisi peut révéler un renseignement de santé. Vous pouvez aussi appeler la clinique.</p></div>
+            <div class="privacy-section"><h4>Traitement hors Québec</h4><p>Les demandes en ligne sont transmises par HTTPS à Google Cloud Functions, dans la région centrale des États-Unis (us-central1). Vos renseignements peuvent donc être traités hors Québec et être soumis aux lois locales. Le personnel autorisé de la clinique utilise ces données pour gérer les rendez-vous. Nous ne les utilisons pas à des fins de prospection commerciale sans votre consentement explicite.</p></div>
+            <div class="privacy-section"><h4>Responsable de la protection des renseignements personnels</h4><p><strong>CAIXIA YUN</strong> · Responsable de la protection des renseignements personnels<br>
+<a href="mailto:info@bienetreclinique.ca">info@bienetreclinique.ca</a> · <a href="tel:+14504866677">450 486-6677</a><br>
+Clinique Bien-Être Acupuncture et Massage<br>3-8500, boul. Taschereau, Brossard (Québec) J4X 2T4</p></div>
+            <div class="privacy-section"><h4>Vos droits</h4><p>Écrivez à la responsable pour consulter vos renseignements, en obtenir une copie, les faire rectifier ou demander leur suppression lorsque la loi le permet. Vous pouvez retirer votre consentement pour l’avenir, ce qui peut limiter le suivi de votre demande. Pour restreindre ou refuser certains accès à vos renseignements de santé lorsque la loi le permet, indiquez à la responsable les renseignements et les personnes visés. Une vérification de votre identité peut être nécessaire.</p></div>
+            <div class="privacy-section"><h4>Plaintes et recours</h4><p>Adressez votre plainte à CAIXIA YUN par courriel ou par la poste aux coordonnées ci-dessus. Précisez les faits, les dates, la solution souhaitée et comment vous joindre. La responsable examine la demande, sollicite des précisions au besoin et vous communique sa réponse et les suites proposées. Vous pouvez aussi consulter les <a href="https://www.cai.gouv.qc.ca/renseignements-sante-services-sociaux/citoyens/vos-recours">recours auprès de la Commission d’accès à l’information du Québec (CAI)</a>, notamment pour déposer une plainte ou contester une décision d’accès ou de rectification.</p></div>
             <div class="modal-footer">
-                <button class="btn" onclick="closePrivacyModal()">Fermer</button>
+                <button class="btn" type="button" onclick="this.closest('dialog').close()">Fermer</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <header class="site-header" id="top">
         <div class="container header-inner">
@@ -488,7 +433,7 @@
     <section class="services" id="services">
         <div class="container">
             <div class="section-head">
-                <span class="eyebrow">Nos expertises</span>
+                <span class="eyebrow">Nos services</span>
                 <h2>Nos Services</h2>
                 <p class="section-lead">Acupuncture, massothérapie et thérapies complémentaires de la MTC, dispensées avec rigueur et bienveillance.</p>
             </div>
@@ -557,6 +502,7 @@
                     <div class="services-category-header">
                         <h3>Massothérapie</h3>
                         <p>Large éventail de techniques manuelles pour la détente, le drainage lymphatique, la récupération sportive, les soins ciblés ou le bien-être de toute la famille.</p>
+                        <p>La massothérapie est un service distinct de l’acupuncture. Elle ne fait pas partie du champ d’exercice de l’acupunctrice.</p>
                     </div>
                 </div>
                 <div class="service-subgrid">
@@ -725,7 +671,6 @@
                     <li>Acupunctrice membre de l&rsquo;OAQ</li>
                     <li>Maîtrise en acupuncture</li>
                     <li>Plus de 15 ans de pratique professionnelle</li>
-                    <li>Formée auprès de M. Shi Xueming, maître en médecine traditionnelle chinoise, ancien médecin acupuncteur dans de grands hôpitaux à Tianjin (Chine)</li>
                 </ul>
 
                 <h3>Soins d&rsquo;acupuncture à Brossard</h3>
@@ -744,54 +689,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Testimonials Section -->
-    <!-- <section class="testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-title">
-                <h2>Témoignages</h2>
-                <p>Ce que nos clients disent de nous</p>
-            </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        <p>"Grâce aux séances d'acupuncture, mes migraines ont disparu en 3 mois ! L'approche globale de la clinique a changé ma qualité de vie."</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Marie L.">
-                        <div class="author-info">
-                            <h4>Marie L.</h4>
-                            <p>Patiente depuis 2022</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        <p>"Le massage post-opératoire était parfaitement adapté à ma condition. Professionnalisme et empathie exceptionnels. Je recommande !"</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Jean P.">
-                        <div class="author-info">
-                            <h4>Jean P.</h4>
-                            <p>Patiente depuis 2023</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-text">
-                        <p>"Enfin une clinique qui prend le temps d'écouter avant de traiter. Les résultats ont dépassé mes attentes pour mon problème de dos chronique."</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sophie T.">
-                        <div class="author-info">
-                            <h4>Sophie T.</h4>
-                            <p>Patiente depuis 2021</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
 
     <!-- ============================================================
          BOOKING SECTION — split panel, professional 4-step form
@@ -908,11 +805,9 @@
                             <div class="bk-consent-group">
                                 <label for="bk-consent" class="bk-consent-label">
                                 <input type="checkbox" id="bk-consent">
-                                <span class="bk-consent-text">
-                                    J&rsquo;autorise la Clinique Bien-Être à collecter mes renseignements personnels (nom, téléphone, courriel) dans le but exclusif de gérer ma demande de rendez-vous et de me contacter à cet effet.
-                                    <a href="#" onclick="showPrivacyModal(); return false;">Politique de confidentialité &rsaquo;</a>
-                                </span>
+                                <span class="bk-consent-text">J’autorise la clinique à recueillir et à utiliser mes coordonnées, mon genre si indiqué, le service et mes préférences de rendez-vous pour gérer ma demande et me contacter, y compris pour les rappels. Le traitement en ligne passe par Google Cloud aux États-Unis.</span>
                                 </label>
+                                <a class="privacy-link" href="confidentialite.html" data-privacy aria-haspopup="dialog">Politique de confidentialité ›</a>
                             </div>
                             <div id="bk-err-1" class="bk-error" style="display:none"></div>
                             <div class="bk-actions">
@@ -1142,19 +1037,20 @@
             }
         }
 
-        window.showPrivacyModal = function() {
-            const m = document.getElementById("privacyModal");
-            m.classList.add("active");
-            document.body.style.overflow = "hidden";
-        };
-        window.closePrivacyModal = function() {
-            const m = document.getElementById("privacyModal");
-            m.classList.remove("active");
-            document.body.style.overflow = "auto";
-        };
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") closePrivacyModal();
-        });
+        const policyDialog = document.getElementById("privacyModal");
+        if (typeof policyDialog.showModal === "function") {
+            document.querySelectorAll("[data-privacy]").forEach(link => {
+                link.addEventListener("click", event => {
+                    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                    policyDialog.showModal();
+                    policyDialog.querySelector(".modal-content").scrollTop = 0;
+                    event.preventDefault();
+                });
+            });
+            policyDialog.addEventListener("click", event => {
+                if (event.target === policyDialog) policyDialog.close();
+            });
+        }
 
         window.bkNext = function(from) {
             if (from === 1) {
@@ -1165,7 +1061,7 @@
                 const err1 = document.getElementById("bk-err-1");
                 if (!name || !phone || !email) { err1.textContent = "Veuillez remplir tous les champs obligatoires."; err1.style.display = "block"; return; }
                 if (!/^[^@]+@[^@]+\.[^@]+$/.test(email)) { err1.textContent = "Adresse courriel invalide."; err1.style.display = "block"; return; }
-                if (!consent) { err1.textContent = "Veuillez accepter la politique de confidentialité pour continuer."; err1.style.display = "block"; return; }
+                if (!consent) { err1.textContent = "Veuillez donner votre consentement pour continuer en ligne."; err1.style.display = "block"; return; }
                 err1.style.display = "none";
             }
             if (from === 2) {
@@ -1456,7 +1352,7 @@
                 <div><dt>Horaires</dt><dd>Tous les jours : 10 h – 20 h</dd></div>
                 <div><dt>Acupunctrice</dt><dd>Caixia Yun, membre de l&rsquo;<a href="https://o-a-q.org/">OAQ</a></dd></div>
                 <div><dt>Services</dt><dd>Acupuncture · Massothérapie · Drainage lymphatique · Ventouses</dd></div>
-                <div><dt>Google</dt><dd><a href="https://share.google/Ag5geCZLRSV0m0i9a" target="_blank" rel="noopener noreferrer">Fiche établissement · avis</a></dd></div>
+                <div><dt>Google</dt><dd><a href="https://share.google/Ag5geCZLRSV0m0i9a" target="_blank" rel="noopener noreferrer">Fiche de la clinique</a></dd></div>
                 <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/caixiayunyun?igsh=d3BsM2NlZzdqZzI1&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">@caixiayunyun</a></dd></div>
                 <div><dt>Rendez-vous</dt><dd><a href="#book">Demande en ligne 24 h sur 24</a> · confirmation sous 24 h</dd></div>
             </dl>
@@ -1578,6 +1474,7 @@
                         <i class="fas fa-envelope" style="color:var(--primary);margin-right:8px;"></i>
                         Nous écrire
                     </h3>
+                    <p class="contact-privacy">Ce formulaire ouvre votre courriel pour nous permettre de vous répondre. N’incluez pas de renseignements médicaux. <a href="confidentialite.html" target="_blank" rel="noopener">Lire la politique complète ↗</a></p>
                     <form action="mailto:info@bienetreclinique.ca" method="post" enctype="text/plain">
                         <div class="form-group">
                             <label for="ct-name">Nom complet</label>
@@ -1674,7 +1571,6 @@
                         <li><a href="#home">Accueil</a></li>
                         <li><a href="#services">Services</a></li>
                         <li><a href="#about">Notre Philosophie</a></li>
-                        <!-- <li><a href="#testimonials">Témoignages</a></li> -->
                         <li><a href="#book">Réserver</a></li>
                         <li><a href="cas/">Fiches santé</a></li>
                         <li><a href="#faq">FAQ</a></li>
@@ -1693,7 +1589,7 @@
                 <div class="footer-col">
                     <h3>Informations</h3>
                     <ul class="footer-links">
-                        <li><a href="#" onclick="showPrivacyModal(); return false;">Politique de confidentialité</a></li>
+                        <li><a href="confidentialite.html">Politique de confidentialité</a></li>
                         <li><a href="#contact">Contact</a></li>
                         <li><a href="#book">Réservation en ligne</a></li>
                         <li><a href="https://share.google/Ag5geCZLRSV0m0i9a" target="_blank" rel="noopener noreferrer">Google</a></li>
@@ -1703,8 +1599,10 @@
                 </div>
             </div>
             <div class="copyright">
+                <p>Caixia Yun, acupunctrice — Membre de l’Ordre des acupuncteurs du Québec (OAQ)</p>
                 <p>&copy; 2026 Clinique Bien-Être Acupuncture et Massage. Tous droits réservés.</p>
                 <p><small>Les soins sont complémentaires à la médecine conventionnelle. Les résultats peuvent varier selon chaque individu.</small></p>
+                <p><small>Les images générées par intelligence artificielle sont présentées à titre illustratif uniquement et ne représentent pas de véritables patients.</small></p>
             </div>
         </div>
     </footer>
